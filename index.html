@@ -2261,7 +2261,7 @@ function renderApply() {
       '<form class="q-form" data-apply-form novalidate>' +
       '<div class="fld"><label for="ap-name">Your name</label><input id="ap-name" name="name" autocomplete="name" value="' + esc(app.name || '') + '"><span class="fld-err" id="ap-name-err"></span></div>' +
       '<div class="fld"><label for="ap-email">Email address</label><input id="ap-email" name="email" type="email" autocomplete="email" value="' + esc(app.email || '') + '"><span class="fld-err" id="ap-email-err"></span></div>' +
-      '<div class="fld"><label for="ap-role">What you do</label><input id="ap-role" name="role" autocomplete="organization-title" value="' + esc(app.role || '') + '"></div>' +
+      '<div class="fld"><label for="ap-role">What you do (optional)</label><input id="ap-role" name="role" autocomplete="organization-title" value="' + esc(app.role || '') + '"></div>' +
       '<button class="btn" type="submit">Continue ' + ARR + '</button></form></div>';
   } else if (ai >= 1 && ai <= AN) {
     const q = AQ[ai - 1];
@@ -3281,6 +3281,22 @@ if (body.dataset.start === 'present') open();
       var note = list.parentNode.querySelector('.eps-n'); if (note) note.textContent = 'The ' + ['', 'one', 'two', 'three', 'four', 'five', 'six'][rows.length] + ' most recent of ' + items.length + ' episodes.';
     }).catch(function () {});
   }
+})();
+
+/* ===== Form fields: an error clears the moment the entry becomes valid, and an email is checked when you leave the field ===== */
+(function () {
+  var EM = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, SEL = '#g-name,#g-email,#ap-name,#ap-email';
+  var ok = function (el) { var v = el.value.trim(); return el.type === 'email' ? EM.test(v) : v.length > (el.id === 'ap-name' ? 1 : 0); };
+  var note = function (el) { return document.getElementById(el.id + '-err'); };
+  document.addEventListener('input', function (e) {
+    var el = e.target; if (!el.matches || !el.matches(SEL)) return;
+    if (el.getAttribute('aria-invalid') === 'true' && ok(el)) { el.setAttribute('aria-invalid', 'false'); var x = note(el); if (x) x.textContent = ''; }
+  });
+  document.addEventListener('focusout', function (e) {
+    var el = e.target; if (!el.matches || !el.matches('#g-email,#ap-email')) return;
+    var v = el.value.trim(); if (!v || EM.test(v)) return;
+    el.setAttribute('aria-invalid', 'true'); var x = note(el); if (x) x.textContent = 'Enter an email address, like name@example.com.';
+  });
 })();
 </script>
 </body>
