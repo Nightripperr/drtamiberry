@@ -1414,6 +1414,13 @@ html[data-btn="g"] .consent{--bg:var(--navy);--fg:var(--linen);--muted:#B4BCCB;-
 html[data-btn="g"] .pz-bar{padding:5px 8px;border:0;border-radius:999px;background:none;box-shadow:none;--g-tint:color-mix(in srgb,var(--navy) 62%,transparent);--g-blur:14px;--g-sh-a:.6}
 html[data-btn="g"] .pz-bar button{--c-h:40px;--c-pad:13px;min-width:40px;height:40px;border-radius:999px}
 html[data-btn="g"] .ibx-name:is(:hover,:focus-visible) .sx-l path,html[data-btn="g"] .ibx-t tr.open .ibx-name .sx-l path{stroke-dashoffset:0}
+/* sections: each keeps its own ground and arrives as a sheet over the one before it */
+:root{--sheet:clamp(18px,2.6vw,36px)}
+.view>[data-tone],.view>.band{position:relative}
+.view>:is(.tone-linen+.tone-navy,.tone-navy+.tone-linen),.ft{border-radius:var(--sheet) var(--sheet) 0 0;margin-top:calc(-1*var(--sheet))}
+.view>:is(.tone-linen+.tone-linen,.tone-navy+.tone-navy):not(.paths){background-image:linear-gradient(var(--line),var(--line));background-size:calc(100% - 2*var(--gut)) 1px;background-position:50% 0;background-repeat:no-repeat}
+.view>.band{border-top:0}
+.hero .hpick{margin-bottom:var(--sheet)}
 </style>
 </head>
 <body data-tone="linen">
@@ -2862,11 +2869,12 @@ function onScroll() {
   const max = root.scrollHeight - vh;
   prog.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max) : 0).toFixed(4) + ')';
 
-  const line = vh * .55;
+  const line = 30; let tone = '';
   for (const s of tones) {
     const r = s.getBoundingClientRect();
-    if (r.top <= line && r.bottom > line) { if (body.dataset.tone !== s.dataset.tone) body.dataset.tone = s.dataset.tone; break; }
+    if (r.top <= line && r.bottom > line) tone = s.dataset.tone;
   }
+  if (tone && body.dataset.tone !== tone) body.dataset.tone = tone;
   if (current === 'home' && !RM) {
     const p = clamp(y / (hero.offsetHeight || 1));
     heroImg.style.setProperty('--py', (p * 6).toFixed(2) + '%');
@@ -3905,6 +3913,11 @@ if (body.dataset.start === 'present') open();
     }
     if (document.readyState === 'complete') setTimeout(next, 700); else addEventListener('load', function () { setTimeout(next, 700); });
   })();
+})();
+/* sections: every section carries its own tone, so its ground and its controls travel with it */
+(function () {
+  [].forEach.call(document.querySelectorAll('.view [data-tone]'), function (s) { if (!s.classList.contains('hero')) s.classList.add('tone-' + s.dataset.tone); });
+  [].forEach.call(document.querySelectorAll('.view > .band'), function (b) { b.dataset.tone = 'navy'; b.classList.add('tone-navy'); });
 })();
 </script>
 </body>
