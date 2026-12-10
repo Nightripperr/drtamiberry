@@ -1421,6 +1421,15 @@ html[data-btn="g"] .ibx-name:is(:hover,:focus-visible) .sx-l path,html[data-btn=
 .view>:is(.tone-linen+.tone-linen,.tone-navy+.tone-navy):not(.paths){background-image:linear-gradient(var(--line),var(--line));background-size:calc(100% - 2*var(--gut)) 1px;background-position:50% 0;background-repeat:no-repeat}
 .view>.band{border-top:0}
 .hero .hpick{margin-bottom:var(--sheet)}
+/* podcast: a studio microphone stands beside the title, and comes on air while an episode plays */
+.tt-nb{white-space:nowrap}
+.tt-mic{display:inline-block;width:.754em;height:.78em;margin-left:.2em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.tt-mic .tt-s{stroke-width:.9;opacity:.72}
+.tt-mic .tt-w{stroke:var(--accent);opacity:0;transition:opacity .5s}
+.ls-pod:has(.pe.playing) .tt-mic .tt-w{opacity:1;animation:ttOn 1.5s ease-in-out infinite alternate}
+.ls-pod:has(.pe.playing) .tt-mic .tt-w+.tt-w{animation-delay:.4s}
+@keyframes ttOn{from{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.ls-pod:has(.pe.playing) .tt-mic .tt-w{animation:none}}
 </style>
 </head>
 <body data-tone="linen">
@@ -1628,7 +1637,7 @@ html[data-btn="g"] .ibx-name:is(:hover,:focus-visible) .sx-l path,html[data-btn=
     <div class="wrap ls-grid">
       <div class="ls-pod" data-rv>
         <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h2 class="h2">Dr. Tami Talks</h2>
+        <h2 class="h2">Dr. Tami <span class="tt-nb">Talks<svg class="tt-mic" viewBox="0 0 44 45.5" aria-hidden="true" focusable="false"><rect x="8" y="1.5" width="14" height="25" rx="7"/><path class="tt-s" d="M8.7 9.5h12.6M8 14h14M8.7 18.5h12.6"/><path d="M3 13.5v4.5a12 12 0 0 0 24 0v-4.5"/><path d="M15 30v9.4"/><ellipse cx="15" cy="42" rx="9" ry="2.7"/><path class="tt-w" d="M30.5 6.5q4.6 6 0 12"/><path class="tt-w" d="M35 3q7.4 9.5 0 19"/></svg></span></h2>
         <p class="lead">Tami’s podcast on stress, the nervous system and sustainable success.</p>
         <p class="lead pe-lead">Press play. Every episode runs right here on the page.</p>
         <ul class="pes" data-feed="https://rss.buzzsprout.com/1938432.rss" aria-label="Recent episodes of Dr. Tami Talks">
